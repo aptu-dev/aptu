@@ -1,11 +1,11 @@
 # AGENTS.md
 
-Project context for AI coding agents working on `aptu-dev/aptu`.
+Project context for AI coding agents working on this repository.
 
 ## Overview
 
-Placeholder crate reserving the `aptu` name for aptu.dev: machine-payable
-API infrastructure for autonomous agents (x402). Intentionally minimal;
+Placeholder crate reserving the crate name for the project's public site:
+machine-payable API infrastructure for autonomous agents (x402). Intentionally minimal;
 see the README for status and `docs/REPO-STANDARDS.md` for the governance
 baseline.
 
