@@ -27,12 +27,16 @@ the (few) overrides.
 | `REUSE.toml` | SPDX copyright and license annotations for all repo files |
 | `.commitlintrc.yml` | Conventional Commits ruleset for commitlint |
 | `.markdownlint.jsonc` | markdownlint-cli2 configuration |
-| `.github/workflows/ci.yml` | Commitlint, secret scan, cargo build + test; aggregates into `CI Result` |
-| `.github/workflows/markdown-lint.yml` | markdownlint-cli2 on PRs to `main` |
-| `.github/workflows/reuse.yml` | FSFE reuse-action compliance check |
+| `.github/workflows/ci.yml` | Commitlint (skipped for Renovate branches), cosign-verified secret scan, cargo build + test; aggregates into `CI Result` |
+| `.github/workflows/security-lint.yml` | Reusable security and lint checks (secret scan, zizmor, REUSE, markdownlint) on a weekly schedule and on pushes/PRs to `main` |
 
 ## Overrides
 
 None. No repo-level rulesets, divergent merge settings, or extra
-required checks beyond the org baseline at this time; revisit when the
-crate grows beyond the placeholder.
+required checks beyond the org baseline at this time.
+
+## Current state
+
+The Rust crate is at version 0.0.1 with a minimal `src/`; artifact and
+check requirements above are in place and will be revisited as the
+crate grows.
