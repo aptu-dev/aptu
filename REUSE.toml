@@ -35,3 +35,10 @@ path = ["*.json"]
 precedence = "override"
 SPDX-FileCopyrightText = "Copyright (c) 2026 aptu-dev"
 SPDX-License-Identifier = "MIT OR Apache-2.0"
+
+[[annotations]]
+path = [".github/renovate.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "Copyright (c) 2026 aptu-dev"
+SPDX-License-Identifier = "MIT OR Apache-2.0"
+
