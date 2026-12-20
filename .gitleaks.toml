@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+# Secret scanning configuration (betterleaks v2 schema)
+# SPDX-FileCopyrightText: 2026 aptu Contributors
+# https://github.com/betterleaks/betterleaks/blob/main/docs/config.md
+
+# v2 replaces global allowlists with a prefilter expression: a return value
+# of true discards the source before any rule runs.
+# The allowlisted paths hold synthetic secrets that exist only in git
+# history, migrated from the clouatre-labs/aptu fork: the security-scanner
+# test corpus (intentionally vulnerable fixtures) and cache-key false
+# positives in a retired workflow. No live paths match.
+prefilter = '''
+matchesAny(attributes["path"], [
+  `^tests/security_fixtures/vulnerable/`,
+  `^crates/aptu-core/src/security/scanner\.rs$`,
+  `^crates/aptu-core/benches/security_scan\.rs$`,
+  `^\.github/workflows/ios-build\.yml$`,
+])
+'''
+
+# Keep every default rule; custom config above only tunes false positives.
+[extend]
+useDefault = true
