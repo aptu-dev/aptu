@@ -26,6 +26,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+          persist-credentials: false
         with:
           fetch-depth: 0
       - name: Set up Node.js
@@ -37,13 +38,9 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: node_modules
-          key: commitlint-${{ runner.arch }}-21.2.1-21.2.0
+          key: commitlint-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
       - name: Install commitlint
-        if: steps.cache-commitlint.outputs.cache-hit != 'true'
-        run: |
-          npm install --no-save --no-audit --no-fund \
-            @commitlint/cli@21.2.1 \
-            @commitlint/config-conventional@21.2.0
+        run: npm ci --no-audit --no-fund
       - name: Validate commit messages
         run: |
           npx commitlint \
@@ -60,6 +57,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+          persist-credentials: false
         with:
           fetch-depth: 0
       - name: Install cosign
@@ -98,6 +96,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+          persist-credentials: false
       - name: Set up Rust toolchain
         uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
