@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "description": "Declared dependencies for commitlint checks run in CI (see .github/workflows/ci.yml). Not published.",
   "devDependencies": {
-    "@commitlint/cli": "21.2.1",
-    "@commitlint/config-conventional": "21.2.0"
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0"
   }
 }
